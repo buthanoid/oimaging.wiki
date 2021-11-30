@@ -12,6 +12,8 @@ The following actions result in the adding of some HDUs in the model:
 
 Source code: `IRModel.addServiceResult`
 
+The goal is to add a result to the table of results.
+
 Data is a `ServiceResult` containing an OIFitsFile. The primary HDU contains the result images. The `LAST_IMG` output keyword contains the `HDU_NAME` of the primary HDU. The OIFitsFile may also contain HDUs for the initial images and the regulation images, respectively pointed to by the input keywords `INIT_IMG` and `RGL_PRIO`.
 
 - The `ServiceResult` is added to the list of `ServiceResult`. Thus it appears in the result table. 

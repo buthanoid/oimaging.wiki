@@ -1,5 +1,5 @@
 The following actions result in the adding of some HDUs in the model:
-- _Run Result_
+- _Run's Result_
 - _Load Fits Images_
 - _Load OIFitsFile_
 - _Load Result_
@@ -8,7 +8,7 @@ The following actions result in the adding of some HDUs in the model:
 
 ### Data and behaviour associated to each action:
 
-#### Run Result
+#### Run's Result
 
 Source code: `IRModel.addServiceResult`
 

@@ -25,6 +25,8 @@ Data is a `ServiceResult` containing an OIFitsFile. The primary HDU contains the
 
 Source code: `IRModel.addFitsImageFile`
 
+The goal is to add images to the image library.
+
 Data is a FitsImageFile. We consider every HDU containing images.
 
 - We add every HDUs containing images to the image library.

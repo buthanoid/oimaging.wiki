@@ -20,7 +20,7 @@ Data is a `ServiceResult` containing an OIFitsFile. The primary HDU contains the
 
 Source code: `IRModel.addServiceResult`
 
-#### Load Fits Images
+### Load Fits Images
 
 The goal is to add images to the image library.
 
@@ -31,7 +31,7 @@ Data is a FitsImageFile. We consider every HDU containing images.
 
 Source code: `IRModel.addFitsImageFile`
 
-#### Load OIFitsFile
+### Load OIFitsFile
 
 The goal is to fill the input form with an OIFitsFile given in parameter.
 

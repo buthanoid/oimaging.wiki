@@ -10,8 +10,6 @@ The following actions result in the adding of some HDUs in the model:
 
 #### Run's Result
 
-Source code: `IRModel.addServiceResult`
-
 The goal is to add a result to the table of results.
 
 Data is a `ServiceResult` containing an OIFitsFile. The primary HDU contains the result images. The `LAST_IMG` output keyword contains the `HDU_NAME` of the primary HDU. The OIFitsFile may also contain HDUs for the initial images and the regulation images, respectively pointed to by the input keywords `INIT_IMG` and `RGL_PRIO`.
@@ -20,10 +18,9 @@ Data is a `ServiceResult` containing an OIFitsFile. The primary HDU contains the
 - We add every HDUs containing images to the image library, but we try to avoid adding INIT_IMG and RGL_PRIO HDUs to the image library.
 - We also prepare the input form for the next Run, this is called the _semi-interactive behaviour_. It consists in copying the OIFitsFile from the `ServiceResult`, and using it as the OIFitsFile associated to the input form. We use the result HDU as the new initial image HDU. We keep the regulation image HDU. We then remove any other HDU from the OIFitsFile of the input form.
 
+Source code: `IRModel.addServiceResult`
 
 #### Load Fits Images
-
-Source code: `IRModel.addFitsImageFile`
 
 The goal is to add images to the image library.
 
@@ -32,9 +29,9 @@ Data is a FitsImageFile. We consider every HDU containing images.
 - We add every HDUs containing images to the image library.
 - We use the first HDU containing images, as the initial image HDU (in the input form and its associated OIFitsFile).
 
-#### Load OIFitsFile
+Source code: `IRModel.addFitsImageFile`
 
-Source code: `IRModel.loadOIFits(OIFitsFile)`
+#### Load OIFitsFile
 
 The goal is to fill the input form with an OIFitsFile given in parameter.
 
@@ -44,3 +41,5 @@ Data is an OIFitsFile. We consider every HDU containing images, and we identify 
 - We then modify it (according to Laurent, we should not do this and it should be fixed). For example, we modify the Target if there is none, and we update the wavelength bounds.
 - We add every HDUs containing images to the image library.
 - We keep the INIT_IMG and RGL_PRIO and their associated HDU. We remove any other HDU (including the result HDU for example). Note that the removed HDUs are not removed from the image library.
+
+Source code: `IRModel.loadOIFits(OIFitsFile)`

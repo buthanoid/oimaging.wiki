@@ -43,3 +43,42 @@ Data is an OIFitsFile. We consider every HDU containing images, and we identify 
 - We keep the INIT_IMG and RGL_PRIO and their associated HDU. We remove any other HDU (including the result HDU for example). Note that the removed HDUs are not removed from the image library.
 
 Source code: `IRModel.loadOIFits(OIFitsFile)`
+
+### Load Result
+
+The goal is to load a result which come not from a run, but from an OIFitsFile. We need to rebuild a full ServiceResult from it.
+
+Data is an OIFitsFile in an "empty-shell" ServiceResult object.
+
+- We read the OIFitsFile to add some missing information in the ServiceResult
+- We add the ServiceResult with `IRModel.addServiceResult`, like the Run's Result action.
+- We complete the last missing informations in the ServiceResult
+
+Source code: `DevMode.craftServiceResult(ServiceResult)`
+
+### Create Image
+
+The goal is to create a gaussian image from nothing and add it to the library.
+
+Data is nothing (apart from some numbers given by a dialog with the user).
+
+- We create the gaussian image in a HDU
+- We add it to the image library
+- if the input form radio button was focused on initial image, we put the new image as initial image. Otherwise, we put the new image as regulation image.
+
+Source code: `ViewerPanel.createImage()`
+
+### Modify Image
+
+The goal is to modify the currently displayed image.
+
+Data is the currently displayed image in the viewer panel.
+
+- We copy the currently displayed image HDU
+- We copy the data and apply the transformation
+- We recompute the checksum
+- We recompute keywords
+- We add it to the image library
+- If the original image was the current regulation image in the input form, we use the modified image as the new regulation image. In any other case, we use the modified image as the new initial image.
+
+Source code: `ViewerPanel.processFitsImage`

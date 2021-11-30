@@ -27,3 +27,16 @@ Data is a FitsImageFile. We consider every HDU containing images.
 
 - We add every HDUs containing images to the image library.
 - We use the first HDU containing images, as the initial image HDU (in the input form and its associated OIFitsFile).
+
+#### Load OIFitsFile
+
+Source code: `IRModel.loadOIFits(OIFitsFile)`
+
+The goal is to fill the input form with an OIFitsFile given in parameter.
+
+Data is an OIFitsFile. We consider every HDU containing images, and we identify the ones pointed to by INIT_IMG and RGL_PRIO.
+
+- We copy the OIFitsFile param in place of the OIFitsFile of the input form.
+- We then modify it (according to Laurent, we should not do this and it should be fixed). For example, we modify the Target if there is none, and we update the wavelength bounds.
+- We add every HDUs containing images to the image library.
+- We keep the INIT_IMG and RGL_PRIO and their associated HDU. We remove any other HDU (including the result HDU for example). Note that the removed HDUs are not removed from the image library.

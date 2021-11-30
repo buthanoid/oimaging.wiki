@@ -6,9 +6,9 @@ The following actions result in the adding of some HDUs in the model:
 - _Create Image_
 - _Modify Image_
 
-### Data and behaviour associated to each action:
+## Data and behaviour associated to each action:
 
-#### Run's Result
+### Run's Result
 
 The goal is to add a result to the table of results.
 

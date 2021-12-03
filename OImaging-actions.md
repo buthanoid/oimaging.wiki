@@ -1,8 +1,15 @@
 This page lists all the actions that are available in OImaging. 
 
-An action has a goal that describes its achievement, it has a scenario that defines the steps, pre and post-conditions, branches, failures, and it is realized by some source code.
+## What is an action ?
 
-## Sources of actions
+An action is a useful goal, a useful task that can be achieved by the software during its execution.
+
+It consists of a summary goal, a detailed scenario of its steps, with eventual branches, failures, pre and post conditions, the source that triggered or called it.
+
+It can be low-level enough to be realized by a single function in the source code, but it can also span over several functions. It goes the same for the GUI : the action can be fully realized by a single click on a button, or it can imply several interactions with the user, for example such as a dialog with an input text field and a validation button.\
+However an action should not be too high-level, as a limit example "Use OImaging" is the most high-level possible action, and it is too broad too be relevant. The high-level tasks that span over a large sequence of actions will be described in the form of "scenarios of usage". For example "Reconstruct an image" is one relevant scenario of usage that implies a sequence of actions in OImaging.
+
+### Sources of actions
 
 The source of the action is the entity that called the action.
 

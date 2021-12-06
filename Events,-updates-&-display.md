@@ -1,0 +1,1 @@
+![](http://www.jmmc.fr/twiki/pub/Jmmc/Software/OImagingAntoineK/oimaging-diagram.svg)

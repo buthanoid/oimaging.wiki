@@ -120,3 +120,21 @@ See also `Modify Image`.
 - `Log Console`: display and tune log console
 - `Release Notes`: display release notes
 - `About`: display general information
+
+## Detailed list of actions
+
+Same list as before, with more informative content for each action.
+
+### File loading
+
+#### Load OIFitsFile
+
+- Goal: load an OIFits file and fill the input form with it.
+- Description:
+  - It copies the `OIFits` file in the `OIFits` file associated to the input form.
+  - It adds every image in the file to the image library.
+  - It makes the input form widgets agree with the associated OIFits file
+- Notes:
+  - Only the `FitsImageHDu` pointed to by parameters `INIT_IMG` and `RGL_PRIO` are kept in the `OIFits` file.
+  - It may modify the loaded `OIFits` file. This is because the image library does not accept equivalent-duplicates, and the selected initial image in the input form must belong to the image library, and the selected initial image in the input form must be the one present in the `OIFits` file. Thus, if we load an `OIFits` file with an initial image that has an existing equivalent in the image library, we change the image HDU in the OIFits file to the one that is already in the image library. We modify parameter `INIT_IMG` accordingly.
+  - It is normal if we select an initial image, then execute this action, and observe that our initial image has been set to `null`. Because this action makes the input form agree with the loaded `OIFitsFile`, if the latter has `INIT_IMG` parameter set to `null`, so must our initial image be.

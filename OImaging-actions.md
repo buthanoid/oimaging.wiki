@@ -1,58 +1,21 @@
 This page lists all the actions that are available in OImaging. 
 
-## What is an action ?
-
-An action is a useful goal, a useful task that can be achieved by the software during its execution.
-
-It consists of a summary goal, a detailed scenario of its steps, with eventual branches, failures, pre and post conditions, the source that triggered or called it.
-
-It can be low-level enough to be realized by a single function in the source code, but it can also span over several functions. It goes the same for the GUI : the action can be fully realized by a single click on a button, or it can imply several interactions with the user, for example such as a dialog with an input text field and a validation button.\
-However an action should not be too high-level, as a limit example "Use OImaging" is the most high-level possible action, and it is too broad too be relevant. The high-level tasks that span over a large sequence of actions will be described in the form of "scenarios of usage". For example "Reconstruct an image" is one relevant scenario of usage that implies a sequence of actions in OImaging.
-
-### Sources of actions
-
-The source of the action is the entity that called the action.
-
-#### User & graphical user interface
-
-This is the most common source of action. Typically the user clicks on a button, for example the "Create Image" button. Almost every widget use leads to an OImaging action, for example drag & drop a column in the *results table* triggers an action.
-
-#### End of an asynchronous action
-
-Some actions take a long time, for example the `Start Run` action asks a computation on a distant server. \
-These actions are split in two parts: the *start* part and the *end* part. The split reflects better the behaviour of the program, and also reflects the fact that the user can trigger other actions between *start* and *end*.
-
-A good example of an end of an asynchronous action is the `End Run` action. It is triggered when the server answers with a final reconstructed image that is going to be displayed in the interface.
-
-#### SAMP & other JMMC softwares
-
-*JMMC* softwares are able to communicate by the *SAMP* system. For example the user can trigger an action on another *JMMC* software that will send an image to OImaging by *SAMP*, this will trigger an OImaging action.
-
-#### Composite actions
-
-Some actions implies other actions. For example, the `End Run` action implies the `Add result` action to add the result to the table, and the `Select input image` to set the new initial image in the input form.\
-Some actions are not directly available from the graphical interface and are solely called by other actions.
-
-#### Automatic
-
-Some actions are triggered more or else automatically by the OImaging software. For example OImaging tries to connect to the *SAMP* hub by the action *Register SAMP*. 
-
-## List of actions
+# List of actions
 
 Non-strictly grouped by theme:
 
-### File loading
+## File loading
 
-- `Load OIFitsFile`: load an OIFits file and fill the input form with it
+- [`Load OIFitsFile`](#file-loading-1): load an OIFits file and fill the input form with it
 - `Load FitsImageFile`: load an OIFits file and add call `Add Image` for each image
 - `Load Result`: load an OIFits file and add it to the result table
 
-### File saving
+## File saving
 
 - `Save OIFitsFile`: save an OIFits file (from a result or from the input form) to the disc memory
 - `Save FitsImageFile`: save an image in an OIFits file (image from library of from result) to the disc memory
 
-### SAMP communication
+## SAMP communication
 
 - `Register SAMP`: register to the *SAMP hub*
 - `SAMP Status:`: display *SAMP hub* status
@@ -61,7 +24,7 @@ Non-strictly grouped by theme:
 - `Receive OIFitsFile`: receive an OIFits file by *SAMP* and call `Load OIFitsFile`
 - `Receive FitsImageFile`: receive an OIFits file by *SAMP* and call `Load FitsImageFile`
 
-### Images and Image Library
+## Images and Image Library
 
 - `Add Image`: add an image to the library, respecting no duplicates, and gives back an equivalent image from library
 - `Remove Image`: remove an image from the library
@@ -70,7 +33,7 @@ Non-strictly grouped by theme:
 
 See also the `Load FitsImageFile` action.
 
-### Input form
+## Input form
 
 - `Start Run`: start a *run* with the current input form. Call the asynchronous action `End Run`
 - `Select Target`: select a target among the list of targets
@@ -85,7 +48,7 @@ See also the `Load FitsImageFile` action.
 
 This list is not exhaustive as the software parameters are somewhat dynamic. It always consists of some buttons, list of selections, text input...
 
-### Results table
+## Results table
 
 - `Select Result`: select a result (line) in the table
 - `Select Several Results`: select several results (lines) in the table
@@ -95,7 +58,7 @@ This list is not exhaustive as the software parameters are somewhat dynamic. It 
 - `Compare Results`: display the *grid view* with selected results
 - `Select Columns`: select the columns to display (and set their order), and the columns to hide
 
-### Viewer Panel
+## Viewer Panel
 
 - `Display Image`: display the image view of the currently selected OIFitsFile
 - `Display OIfits`: display the oifits data of the currently selected OIFitsFile
@@ -110,7 +73,7 @@ This list is not exhaustive as the software parameters are somewhat dynamic. It 
 
 See also `Modify Image`.
 
-### General
+## General
 
 - `Reset`: clear all data and reset interface
 - `Quit`: quit OImaging
@@ -121,13 +84,13 @@ See also `Modify Image`.
 - `Release Notes`: display release notes
 - `About`: display general information
 
-## Detailed list of actions
+# Detailed list of actions
 
-Same list as before, with more informative content for each action.
+Same list as above, with more informative content for each action.
 
-### File loading
+## File loading
 
-#### Load OIFitsFile
+### Load OIFitsFile
 
 - Goal: load an OIFits file and fill the input form with it.
 - Description:
@@ -138,3 +101,40 @@ Same list as before, with more informative content for each action.
   - Only the `FitsImageHDu` pointed to by parameters `INIT_IMG` and `RGL_PRIO` are kept in the `OIFits` file.
   - It may modify the loaded `OIFits` file. This is because the image library does not accept equivalent-duplicates, and the selected initial image in the input form must belong to the image library, and the selected initial image in the input form must be the one present in the `OIFits` file. Thus, if we load an `OIFits` file with an initial image that has an existing equivalent in the image library, we change the image HDU in the OIFits file to the one that is already in the image library. We modify parameter `INIT_IMG` accordingly.
   - It is normal if we select an initial image, then execute this action, and observe that our initial image has been set to `null`. Because this action makes the input form agree with the loaded `OIFitsFile`, if the latter has `INIT_IMG` parameter set to `null`, so must our initial image be.
+
+# What is an action ?
+
+An action is a useful goal, a useful task that can be achieved by the software during its execution.
+
+It consists of a summary goal, a detailed scenario of its steps, with eventual branches, failures, pre and post conditions, the source that triggered or called it.
+
+It can be low-level enough to be realized by a single function in the source code, but it can also span over several functions. It goes the same for the GUI : the action can be fully realized by a single click on a button, or it can imply several interactions with the user, for example such as a dialog with an input text field and a validation button.\
+However an action should not be too high-level, as a limit example "Use OImaging" is the most high-level possible action, and it is too broad too be relevant. The high-level tasks that span over a large sequence of actions will be described in the form of "scenarios of usage". For example "Reconstruct an image" is one relevant scenario of usage that implies a sequence of actions in OImaging.
+
+## Sources of actions
+
+The source of the action is the entity that called the action.
+
+### User & graphical user interface
+
+This is the most common source of action. Typically the user clicks on a button, for example the "Create Image" button. Almost every widget use leads to an OImaging action, for example drag & drop a column in the *results table* triggers an action.
+
+### End of an asynchronous action
+
+Some actions take a long time, for example the `Start Run` action asks a computation on a distant server. \
+These actions are split in two parts: the *start* part and the *end* part. The split reflects better the behaviour of the program, and also reflects the fact that the user can trigger other actions between *start* and *end*.
+
+A good example of an end of an asynchronous action is the `End Run` action. It is triggered when the server answers with a final reconstructed image that is going to be displayed in the interface.
+
+### SAMP & other JMMC softwares
+
+*JMMC* softwares are able to communicate by the *SAMP* system. For example the user can trigger an action on another *JMMC* software that will send an image to OImaging by *SAMP*, this will trigger an OImaging action.
+
+### Composite actions
+
+Some actions implies other actions. For example, the `End Run` action implies the `Add result` action to add the result to the table, and the `Select input image` to set the new initial image in the input form.\
+Some actions are not directly available from the graphical interface and are solely called by other actions.
+
+### Automatic
+
+Some actions are triggered more or else automatically by the OImaging software. For example OImaging tries to connect to the *SAMP* hub by the action *Register SAMP*. 

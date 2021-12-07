@@ -115,26 +115,16 @@ However an action should not be too high-level, as a limit example "Use OImaging
 
 The source of the action is the entity that called the action.
 
-### User & graphical user interface
-
+- **User & graphical user interface**\
 This is the most common source of action. Typically the user clicks on a button, for example the "Create Image" button. Almost every widget use leads to an OImaging action, for example drag & drop a column in the *results table* triggers an action.
-
-### End of an asynchronous action
-
+- **End of an asynchronous action**\
 Some actions take a long time, for example the `Start Run` action asks a computation on a distant server. \
-These actions are split in two parts: the *start* part and the *end* part. The split reflects better the behaviour of the program, and also reflects the fact that the user can trigger other actions between *start* and *end*.
-
+These actions are split in two parts: the *start* part and the *end* part. The split reflects better the behaviour of the program, and also reflects the fact that the user can trigger other actions between *start* and *end*.\
 A good example of an end of an asynchronous action is the `End Run` action. It is triggered when the server answers with a final reconstructed image that is going to be displayed in the interface.
-
-### SAMP & other JMMC softwares
-
+- **SAMP & other JMMC softwares**\
 *JMMC* softwares are able to communicate by the *SAMP* system. For example the user can trigger an action on another *JMMC* software that will send an image to OImaging by *SAMP*, this will trigger an OImaging action.
-
-### Composite actions
-
+- **Composite actions**\
 Some actions implies other actions. For example, the `End Run` action implies the `Add result` action to add the result to the table, and the `Select input image` to set the new initial image in the input form.\
 Some actions are not directly available from the graphical interface and are solely called by other actions.
-
-### Automatic
-
+- **Automatic**\
 Some actions are triggered more or else automatically by the OImaging software. For example OImaging tries to connect to the *SAMP* hub by the action *Register SAMP*. 

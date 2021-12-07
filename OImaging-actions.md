@@ -6,14 +6,14 @@ Non-strictly grouped by theme:
 
 ## File loading
 
-- [`Load OIFitsFile`](#file-loading-1): load an OIFits file and fill the input form with it
-- `Load FitsImageFile`: load an OIFits file and add call `Add Image` for each image
-- `Load Result`: load an OIFits file and add it to the result table
+- [`Load OIFitsFile`](#load-oifitsfile): load an OIFits file and fill the input form with it
+- [`Load FitsImageFile`](#load-fitsimagefile): load an OIFits file and add call `Add Image` for each image
+- [`Load Result`](#load-result): load an OIFits file and add it to the result table
 
 ## File saving
 
-- `Save OIFitsFile`: save an OIFits file (from a result or from the input form) to the disc memory
-- `Save FitsImageFile`: save an image in an OIFits file (image from library of from result) to the disc memory
+- [`Save OIFitsFile`](#save-oifitsfile): save an OIFits file (from a result or from the input form) to the disc memory
+- [`Save FitsImageFile`](#save-fitsimagefile): save an image in an OIFits file (image from library of from result) to the disc memory
 
 ## SAMP communication
 
@@ -75,6 +75,7 @@ See also `Modify Image`.
 
 ## General
 
+- `End Run`: add the run's result to the table of results, and prepare the input form for the next run
 - `Reset`: clear all data and reset interface
 - `Quit`: quit OImaging
 - `Preferences`: display and edit OImaging preferences
@@ -97,10 +98,48 @@ Same list as above, with more informative content for each action.
   - It copies the `OIFits` file in the `OIFits` file associated to the input form.
   - It adds every image in the file to the image library.
   - It makes the input form widgets agree with the associated OIFits file
+  - The initial image in the `OIFits` file is set as initial image in the input form.
+  - The regulation image in the `OIFits` file is set as regulation image in the input form.
+  - The view is focused on the initial image of the input form.
+- Trigger: button "Load an OIFits file", menu button "File > Load OIFits file".
 - Notes:
   - Only the `FitsImageHDu` pointed to by parameters `INIT_IMG` and `RGL_PRIO` are kept in the `OIFits` file.
   - It may modify the loaded `OIFits` file. This is because the image library does not accept equivalent-duplicates, and the selected initial image in the input form must belong to the image library, and the selected initial image in the input form must be the one present in the `OIFits` file. Thus, if we load an `OIFits` file with an initial image that has an existing equivalent in the image library, we change the image HDU in the OIFits file to the one that is already in the image library. We modify parameter `INIT_IMG` accordingly.
   - It is normal if we select an initial image, then execute this action, and observe that our initial image has been set to `null`. Because this action makes the input form agree with the loaded `OIFitsFile`, if the latter has `INIT_IMG` parameter set to `null`, so must our initial image be.
+
+### Load FitsImageFile
+
+- Goal: load an `OIFits` file and add call `Add Image` for each image.
+- Description:
+  - It adds every image from the `OIFits` file to the image library
+  - It set the first image as initial image in the input form
+- Trigger: button "Load a Fits Image file", menu button "File > Load Fits Image file".
+
+### Load Result
+
+- Goal: load an `OIFits` file and add it to the result table.
+- Description: 
+  - Rebuild a complete `ServiceResult` object from the `OIFits` file
+  - It calls the action `End Result`.
+- Trigger: the *dev mode* loads all `OIFits` files from `~/.jmmc-/devmode/`. This action is unreachable from the interface.
+
+## File saving
+
+### Save OIFitsFile
+
+- Goal: save an `OIFits` file (from a result or from the input form) to the disc memory
+- Description:
+  - If the view is focused on input form, the input form's associated `OIFits` file is the one saved. Else, if the view is focused on results, the `OIFits` file associated to the one selected result is saved. If several results are selected this function refuses to apply.
+- Trigger: button "Save OIFits file", and menu button "File > Save OIFits file".
+
+### Save FitsImageFile
+
+- Goal: save an image in an OIFits file (image from library of from result) to the disc memory.
+- Description:
+  - Create a new FitsImageFile object.
+  - Add to it the FitsImageHDU associated to the currently displayed image.
+  - Save the FitsImageFile to a file.
+- Trigger: menu button "File > Save Fits Image file"
 
 # What is an action ?
 

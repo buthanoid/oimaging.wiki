@@ -1,4 +1,4 @@
-This page lists all the actions that are available in OImaging. 
+This page lists all the actions that are available in OImaging. A one-line list, then a detailed list. There is also explanations about what is an *action* in the third part of the page.
 
 # List of actions
 

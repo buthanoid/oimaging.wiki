@@ -26,10 +26,10 @@ Non-strictly grouped by theme:
 
 ## Images and Image Library
 
-- `Add Image`: add an image to the library, respecting no duplicates, and gives back an equivalent image from library
-- `Remove Image`: remove an image from the library
-- `Create Image`: create a gaussian image and add call `Add Image`
-- `Modify Image`: modify *FOV* and *scale* of an image (from a result or from library) and call `Add Image`
+- [`Add Image`](#add-image): add an image to the library, respecting no duplicates, and gives back an equivalent image from library
+- [`Remove Image`](#remove-image): remove an image from the library
+- [`Create Image`](#create-image): create a gaussian image and add call `Add Image`
+- [`Modify Image`](#modify-image): modify *FOV* and *scale* of an image (from a result or from library) and call `Add Image`
 
 See also the `Load FitsImageFile` action.
 
@@ -140,6 +140,45 @@ Same list as above, with more informative content for each action.
   - Add to it the FitsImageHDU associated to the currently displayed image.
   - Save the FitsImageFile to a file.
 - Trigger: menu button "File > Save Fits Image file"
+
+## Images and Image Library
+
+### Add Image
+
+- Goal: add an image to the library, respecting no duplicates, and gives back an equivalent image from library
+- Description: 
+  - The image is stored in a `FitsImageHDU` object
+  - It is checked that there is no existing equivalent `FitsImageHDU` in the image library. If there is one, the action just gives back this latter one. If there is none, the action returns the new `FitsImageHDU`. Equivalence is defined by `checksum` equality.
+  - Unicity of `hduName` is enforced in the image library. A new added `FitsImageHDU` can then have its `hduName` renamed in place.
+- Notes: 
+  - `null` or `NULL_IMAGE_HDU` cannot be added to the image library
+  - a `FitsImageHDU` with no images cannot be added to the image library
+
+### Remove Image
+
+- Goal: remove an image from the library
+- Notes: Unselect initial and regulation images that were using the removed image.
+
+### Create Image
+
+- Goal: create a gaussian image and add call `Add Image`
+- Description:
+  - User can specify *FOV* in mas, *increments* in mas, *FWHM* in mas, `hduName`. *Image size* in number of pixels is the quotient of the division `FOV / increments`. *Increments* are then adjusted to respect better the equation `FOV = increments * imageSize`.
+  - Interface focus on the created image.
+- Notes:
+  - Created image is a square, the length of it side is even and strictly positive.
+
+### Modify Image
+
+- Goal: modify *FOV* and *scale* of an image (from a result or from library) and call `Add Image`
+- Description:
+  - Modification is not in place: a new `FitsImageHDU` is created to store the modified image. The original `FitsImageHDU` and its image remain unmodified.
+  - User can modify *FOV* in mas, *increments* in mas. *Image size* in number of pixels is the quotient of the division `FOV / increments`. *FOV* and *increments* are adjusted to respect better the equation `FOV = increments * imageSize`.
+  - If initial and regulation image were pointing to the unmodified `FitsImageHDU`, they are updated to point to the new modified one.
+  - Interface focus on the modified image.
+- Notes:
+  - Created image is a square, the length of it side is even and strictly positive.
+  - `hduName` is prefixed by "modified-".
 
 # What is an action ?
 

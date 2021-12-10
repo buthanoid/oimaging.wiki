@@ -35,7 +35,7 @@ See also the `Load FitsImageFile` action.
 
 ## Input form
 
-- `Start Run`: start a *run* with the current input form. Call the asynchronous action `End Run`
+- [`Start Run`](#start-run): start a *run* with the current input form. Call the asynchronous action `End Run`
 - `Select Target`: select a target among the list of targets
 - `Select Min Wave`: set effective minimum wavelength 
 - `Select Max Wave`: set effective maximum wavelength
@@ -150,6 +150,7 @@ Same list as above, with more informative content for each action.
   - The image is stored in a `FitsImageHDU` object
   - It is checked that there is no existing equivalent `FitsImageHDU` in the image library. If there is one, the action just gives back this latter one. If there is none, the action returns the new `FitsImageHDU`. Equivalence is defined by `checksum` equality.
   - Unicity of `hduName` is enforced in the image library. A new added `FitsImageHDU` can then have its `hduName` renamed in place.
+- Trigger: actions `Load FitsImageFile`,`Load OIFitsFile`, `Create Image`, `Modify Image`, `End Result`.
 - Notes: 
   - `null` or `NULL_IMAGE_HDU` cannot be added to the image library
   - a `FitsImageHDU` with no images cannot be added to the image library
@@ -165,6 +166,7 @@ Same list as above, with more informative content for each action.
 - Description:
   - User can specify *FOV* in mas, *increments* in mas, *FWHM* in mas, `hduName`. *Image size* in number of pixels is the quotient of the division `FOV / increments`. *Increments* are then adjusted to respect better the equation `FOV = increments * imageSize`.
   - Interface focus on the created image.
+- Trigger: button "Create Image", menu button "Processing > Create Image"
 - Notes:
   - Created image is a square, the length of it side is even and strictly positive.
 
@@ -176,9 +178,21 @@ Same list as above, with more informative content for each action.
   - User can modify *FOV* in mas, *increments* in mas. *Image size* in number of pixels is the quotient of the division `FOV / increments`. *FOV* and *increments* are adjusted to respect better the equation `FOV = increments * imageSize`.
   - If initial and regulation image were pointing to the unmodified `FitsImageHDU`, they are updated to point to the new modified one.
   - Interface focus on the modified image.
+- Trigger: button "Modify Image", menu button "Processing > Modify Image".
 - Notes:
   - Created image is a square, the length of it side is even and strictly positive.
   - `hduName` is prefixed by "modified-".
+
+## Input form
+
+### Start Run
+
+- Goal: start a *run* with the current input form. Call the asynchronous action `End Run`
+- Description:
+  - Prepare the file corresponding to the Oifitsfile associated to the input form.
+  - Call the correct script (local, remote...) with the input file
+  - Give back the execution flow (the answer of the script will be handled by action `End Result`)
+- Trigger: button "Run", menu button "Processing > Run".
 
 # What is an action ?
 

@@ -47,6 +47,7 @@ If you want to use Windows, it would be simpler to run a virtual machine with Li
 - Add the JDK 1.8 from Netbeans menu: `Tools` > `Java Platforms` > `Add Platform`.
 - You can set the default JDK for Netbeans in the configuration file `netbeans.conf`.
 - Be sure that `Tools` > `Options` > `Java` > `Maven` displays the correct version of Maven. If it uses a too old "bundled" one that causes bugs, set the link to your own Maven install instead.
+- If Netbeans 12.6 has trouble to start properly, check that `~/netbeans-12.6/netbeans/etc/netbeans.conf` has the param `netbeans_jdkhome` set to some java home. I put mine to `"/usr/lib/jvm/java-8-openjdk-amd64/"`.
 
 # JMMC Java Build
 

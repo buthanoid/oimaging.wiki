@@ -63,6 +63,7 @@ Development is made with Linux. If you want to use Windows, it would be simpler 
 - Open it as a NetBeans project: you can build and run from there. You will need to have followed the JMMC Java Build instructions above because OImaging needs the other projects.
 
 To update your fork of OImaging with the lastest updates of the original repository do as follows:
+
 - Go to your JMMC Java Build folder and run the scripts `update_modules.sh` and `build_gui.sh`. Indeed you need the lastest versions of the other projects used by OImaging.
 - Go to your OImaging local folder.
 - If not already done, add the remote : `git remote add upstream git@github.com:JMMC-OpenDev/oimaging.git` 
@@ -71,5 +72,6 @@ To update your fork of OImaging with the lastest updates of the original reposit
 - Push on your Github repository: `git push`.
 
 To propose an update:
+
 - Create a branch on your fork
 - Ask for a Pull Request on GitHub
